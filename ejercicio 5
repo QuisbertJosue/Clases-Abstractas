@@ -1,0 +1,21 @@
+from abc import ABC, abstractmethod
+
+class Empleado(ABC):
+    @abstractmethod
+    def calcular_sueldo(self):
+        pass
+
+class EmpleadoPorHora(Empleado):
+    def __init__(self, horas_trabajadas, tarifa_hora):
+        self.horas_trabajadas = horas_trabajadas
+        self.tarifa_hora = tarifa_hora
+
+    def calcular_sueldo(self):
+        return self.horas_trabajadas * self.tarifa_hora
+
+class EmpleadoFijo(Empleado):
+    def __init__(self, salario_mensual):
+        self.salario_mensual = salario_mensual
+
+    def calcular_sueldo(self):
+        return self.salario_mensual
